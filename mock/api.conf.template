@@ -1,0 +1,2 @@
+# Giả lập một Backend; PORT lấy từ docker-compose.yml
+server { listen ${PORT}; default_type text/plain; return 200 "BACKEND ${PORT}\n"; }

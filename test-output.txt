@@ -1,0 +1,18 @@
+== 1. nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+== 2. Định tuyến theo tên miền
+admin.my-ecommerce.com/ -> ADMIN 4000
+my-ecommerce.com/       -> FRONTEND 3000
+== 3. Round Robin: 30 request vào /api/
+     10 BACKEND 8080 200
+     10 BACKEND 8081 200
+     10 BACKEND 8082 200
+== 4. Tắt Backend 8080, gửi tiếp 30 request
+     15 BACKEND 8081 200
+     15 BACKEND 8082 200
+== 5. Bật lại 8080, chờ hết fail_timeout
+      9 BACKEND 8080 200
+     11 BACKEND 8081 200
+     10 BACKEND 8082 200
+== PASS
